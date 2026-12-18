@@ -35,15 +35,33 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("multiply: эерэг ба сөрөг тоо")
-    void multiplyPositiveAndNegative() {
+    @DisplayName("multiply: эерэг тоонууд")
+    void multiplyPositive() {
+        assertEquals(12, calc.multiply(3, 4));
+    }
+
+    @Test
+    @DisplayName("multiply: тэг")
+    void multiplyByZero() {
+        assertEquals(0, calc.multiply(7, 0));
+    }
+
+    @Test
+    @DisplayName("multiply: сөрөг үр дүн")
+    void multiplyNegative() {
         assertEquals(-12, calc.multiply(3, -4));
     }
 
     @Test
-    @DisplayName("divide: үлдэгдэлтэй бүхэл тоон хуваалт")
+    @DisplayName("divide: энгийн хуваалт")
     void divideBasic() {
         assertEquals(5, calc.divide(10, 2));
+    }
+
+    @Test
+    @DisplayName("divide: үлдэгдэлтэй хуваалтыг тасална")
+    void divideTruncatesTowardZero() {
+        assertEquals(-3, calc.divide(-7, 2));
         assertEquals(-3, calc.divide(10, -3));
     }
 
