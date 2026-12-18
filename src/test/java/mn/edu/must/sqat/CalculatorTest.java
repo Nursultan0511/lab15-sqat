@@ -35,15 +35,39 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("multiply: эерэг ба сөрөг тоо")
-    void multiplyPositiveAndNegative() {
+    @DisplayName("multiply: эерэг тоонууд")
+    void multiplyPositive() {
+        assertEquals(12, calc.multiply(3, 4));
+    }
+
+    @Test
+    @DisplayName("multiply: тэг")
+    void multiplyByZero() {
+        assertEquals(0, calc.multiply(7, 0));
+    }
+
+    @Test
+    @DisplayName("multiply: сөрөг үр дүн")
+    void multiplyNegative() {
         assertEquals(-12, calc.multiply(3, -4));
     }
 
     @Test
-    @DisplayName("divide: үлдэгдэлтэй бүхэл тоон хуваалт")
+    @DisplayName("multiply: хоёр сөрөг тоо")
+    void multiplyTwoNegativeNumbers() {
+        assertEquals(12, calc.multiply(-3, -4));
+    }
+
+    @Test
+    @DisplayName("divide: энгийн хуваалт")
     void divideBasic() {
         assertEquals(5, calc.divide(10, 2));
+    }
+
+    @Test
+    @DisplayName("divide: үлдэгдэлтэй хуваалтыг тасална")
+    void divideTruncatesTowardZero() {
+        assertEquals(-3, calc.divide(-7, 2));
         assertEquals(-3, calc.divide(10, -3));
     }
 
@@ -54,5 +78,23 @@ class CalculatorTest {
                 IllegalArgumentException.class,
                 () -> calc.divide(10, 0));
         assertEquals("0-д хуваах боломжгүй", error.getMessage());
+    }
+
+    @Test
+    @DisplayName("percentOf: эерэг хувийг бодно")
+    void percentOfPositiveValue() {
+        assertEquals(12.5, calc.percentOf(25, 200));
+    }
+
+    @Test
+    @DisplayName("percentOf: сөрөг хувийг бодно")
+    void percentOfNegativeValue() {
+        assertEquals(-25.0, calc.percentOf(-1, 4));
+    }
+
+    @Test
+    @DisplayName("percentOf: хуваарь тэг бол тэг буцаана")
+    void percentOfZeroDenominator() {
+        assertEquals(0.0, calc.percentOf(50, 0));
     }
 }
