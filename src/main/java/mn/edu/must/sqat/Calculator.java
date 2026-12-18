@@ -23,7 +23,7 @@ public final class Calculator {
         return a * b;
     }
 
-    /** Хоёр бүхэл тооны хуваалт; хуваагч тэг бол алдаа шиднэ. */
+    /** Хоёр бүхэл тоог хувааж, үр дүнг тэг рүү тасална; тэг хуваагч алдаа шиднэ. */
     public int divide(int a, int b) {
         if (b == 0) {
             throw new IllegalArgumentException("0-д хуваах боломжгүй");
